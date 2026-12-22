@@ -1,13 +1,40 @@
 # library-study
 
-문헌정보학 학점은행 공부용 휴대폰 웹앱입니다. 첫 화면에서 비밀번호를 한 번 넣으면 열립니다.
+문헌정보학 학점은행 공부용 웹앱(휴대폰·태블릿)입니다. 비밀번호를 기기마다 한 번 넣으면 열립니다.
+주소: https://eternal-today.github.io/library-study/
 
-- `index.html` 한 파일입니다. 교안 내용·일정·동기화 설정은 모두 AES-GCM으로 암호화되어 들어 있습니다(교안 원문은 이 저장소에 없습니다).
-- 기록(마지막 강의, 다 봤어요, 글씨 크기)은 기기에 먼저 저장하고, 별도 Google Apps Script 서버와 맞춥니다.
+## 어디를 고치면 되나
+
+| 바꾸고 싶은 것 | 고칠 곳 |
+|---|---|
+| 첫 화면 / 과목 / 공부 / 달력 | `js/screens/` 의 `home.js` / `subject.js` / `lesson.js` / `calendar.js` |
+| 공부 화면 순서(목표·정리·문제·교안) | `js/screens/lesson.js` 의 `SECTIONS` 만. 번호와 바로가기 단추는 저절로 맞춰집니다 |
+| 화면 하나 더하기 | `js/screens/` 에 파일을 만들고 `js/main.js` 의 `SCREENS` 에 한 줄 |
+| 모양 | `css/` (`base` 색·글자·공통, 나머지는 화면별) |
+| 교육원 색 | `css/base.css` 의 `.s-여기`, `.s-케이` |
+| 기기 저장 | `js/store.js` |
+| 기기끼리 기록 맞추기 | `js/sync.js` (별도 Google Apps Script 서버) |
+| 잠금·내용 열기 | `js/content.js` |
+| 과목·일정·교안·문제 | 비공개 원본 폴더 `content/` (이 저장소에 없음) |
+
+화면 코드에는 과목 이름이나 강의 내용이 들어 있지 않습니다. 내용만 바꾸면 화면 코드는 그대로 둡니다.
+
+## 내용(data/)
+
+모두 AES-GCM으로 암호화한 파일입니다. 교안 원문, 비밀번호, 서버 주소와 토큰은 저장소에 올리지 않습니다.
+
+- `key.json`: 잠금 설정(salt). **바꾸면 모든 기기에서 비밀번호를 다시 넣어야 합니다.**
+- `core.bin`: 과목, 일정, 서버 설정
+- `lessons/<강 id>.bin`: 강마다 하나. 강을 열 때 받고, 한 번 받은 강은 기기에 남습니다
 
 ## 다시 만들기
-원본(틀, 내용, 암호화 스크립트)은 이 저장소에 두지 않습니다. 비공개 작업 폴더에서
-`python3 data.py` → `node enc.mjs data.json 비번파일 blob.json 이전blob.json`(이전 salt 재사용) → 틀에 넣어 `index.html`을 만든 뒤 올립니다.
+
+비공개 작업 폴더의 도구를 씁니다.
+
+- 화면(js, css)만 고쳤을 때: `python3 content-tools/stamp.py <이 저장소>` (판 번호를 바꿔 기기가 새 파일을 받게 합니다)
+- 내용을 고쳤을 때: `python3 content-tools/build.py <content 폴더> <비밀 폴더> <이 저장소> <비번 파일>` (바뀐 강만 다시 암호화합니다)
+- 문제를 더할 때: `python3 content-tools/check_quiz.py <content 폴더> <문제 파일>` 다음에 `build.py`
 
 ## 배포
-GitHub Pages(main 브랜치, 루트).
+
+GitHub Pages(main 브랜치, 루트). main에 올리면 몇 분 안에 반영됩니다.

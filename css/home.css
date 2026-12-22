@@ -1,0 +1,9 @@
+/* 첫 화면 */
+.ev{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev b{display:block;font-size:18px}
+.ev small{display:block;font-size:16px;color:var(--sub)}
+.dd{flex:none;font-size:19px;font-weight:700;text-align:right}
+.subj{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:16px 18px;min-height:64px}
+.subj span.n{flex:1;font-size:19px;font-weight:500}
+.subj small{font-size:16px;color:var(--sub)}

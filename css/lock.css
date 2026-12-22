@@ -1,0 +1,8 @@
+/* 비밀번호 화면 */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+#gate label{font-size:18px;font-weight:700}
+#gate input{height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-size:18px}
+#gate button{height:56px;border:0;border-radius:14px;background:var(--btn);color:var(--btnt);font-size:18px;font-weight:700}
+#gate button:disabled{opacity:.6}
+#msg{min-height:1.6em;margin:0;font-size:16px;color:var(--yg)}

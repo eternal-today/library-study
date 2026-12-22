@@ -1,0 +1,33 @@
+/* 공통: 색, 글자, 카드, 단추, 아래 메뉴 */
+:root{color-scheme:light dark;--bg:light-dark(#F3F5F8,#111418);--card:light-dark(#FFFFFF,#1B2027);--ink:light-dark(#1B1F24,#ECEFF3);--sub:light-dark(#4A5361,#AEB6C2);--line:light-dark(#DDE2E9,#313844);--chip:light-dark(#EEF1F5,#262C35);--yg:light-dark(#B45309,#F59E4B);--ygbg:light-dark(#FDEBD8,#3A2716);--ks:light-dark(#1F5FBF,#7AA7F0);--ksbg:light-dark(#E3ECFA,#18263D);--ok:light-dark(#EAF6EE,#16301F);--okt:light-dark(#1C6B3A,#7FD39E);--btn:light-dark(#1B1F24,#ECEFF3);--btnt:light-dark(#FFFFFF,#111418);--fs:19px}
+/* 교육원 색: 화면은 --ac(강조), --acbg(연한 배경)만 씁니다 */
+:root,.s-여기{--ac:var(--yg);--acbg:var(--ygbg)}
+.s-케이{--ac:var(--ks);--acbg:var(--ksbg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:160px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+body.big{--fs:23px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+main{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.pagehead{padding:24px 20px 0}
+.pagehead p{margin:0;font-size:17px;color:var(--sub)}
+h1{margin:0;font-size:27px;line-height:1.35}
+h2{margin:0 0 12px;font-size:20px}
+.tag{flex:none;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;line-height:1.6}
+.t-여기{background:var(--yg)}.t-케이{background:var(--ks)}
+.tag{color:var(--card)}
+.big-btn{display:flex;align-items:center;justify-content:center;height:60px;border-radius:14px;background:var(--ac);color:var(--card);font-size:20px;font-weight:700;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;gap:4px;height:48px;padding:0 8px;font-size:18px;font-weight:500;color:var(--ac)}
+.note{background:var(--acbg);border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.6}
+nav.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:66px;font-size:15px;color:var(--sub)}
+nav.tabs a.on{color:var(--ac);font-weight:700}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
