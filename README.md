@@ -9,7 +9,7 @@
 |---|---|
 | 첫 화면 / 과목 / 공부 / 달력 | `js/screens/` 의 `home.js` / `subject.js` / `lesson.js` / `calendar.js` |
 | 오답노트 / 시험 범위 풀기 | `js/screens/` 의 `note.js` / `range.js` |
-| 문제 칸과 "오답노트로 보내기" | `js/quiz.js` (세 화면이 같이 씀) |
+| 문제 칸(보기 고르기, 채점, 오답노트에 넣고 빼기) | `js/quiz.js` (세 화면이 같이 씀) |
 | 공부 화면 순서(목표·정리·문제·교안) | `js/screens/lesson.js` 의 `SECTIONS` 만. 번호와 바로가기 단추는 저절로 맞춰집니다 |
 | 화면 하나 더하기 | `js/screens/` 에 파일을 만들고 `js/main.js` 의 `SCREENS` 에 한 줄 |
 | 모양 | `css/` (`base` 색·글자·공통, 나머지는 화면별) |

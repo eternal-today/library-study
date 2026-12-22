@@ -2,13 +2,13 @@
 import { st, mark } from '../store.js';
 import { lessonOf, has, loadLesson, unitOf } from '../content.js';
 import { esc, head, big, waitCard, failCard } from '../ui.js';
-import { quizCard, answer, note } from '../quiz.js';
+import { quizCard, quiz } from '../quiz.js';
 
 // fold: 제목 줄을 눌러 접고 펼치는 칸
 const SECTIONS = [
   { id: 'x-goal', jump: '목표', fold: true, title: () => '학습목표', html: c => `<ol>${c.goal.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` },
   { id: 'x-sum', jump: '정리', fold: true, title: () => '학습정리', html: c => c.summary },
-  { id: 'x-quiz', jump: '문제', fold: true, show: c => c.quiz.length, title: c => `연습문제 ${c.quiz.length}개`, html: (c, id) => `<p class="hint">먼저 떠올려 보고, 버튼을 눌러 정답을 확인하세요. 틀린 문제를 오답노트로 보내면 나중에 다시 풀어볼 수 있어요.</p>
+  { id: 'x-quiz', jump: '문제', fold: true, show: c => c.quiz.length, title: c => `연습문제 ${c.quiz.length}개`, html: (c, id) => `<p class="hint">보기를 고르면 바로 채점돼요. 틀린 문제는 오답노트에 저절로 들어가요.</p>
    ${c.quiz.map((q, k) => quizCard(`${id}:${k}`, q, { label: `Q${k + 1}.` })).join('')}` },
   { id: 'x-text', jump: '교안', title: () => '교안 전체', html: c => `<button id="tog" type="button" data-do="text" aria-expanded="false" aria-controls="lbody">교안 펼치기</button><div id="lbody">${c.body}</div>` },
 ];
@@ -39,7 +39,7 @@ export default {
   },
   shown(id) { if (st.last !== id) { st.last = id; mark('last') } },
   actions: {
-    big, answer, note,
+    big, quiz,
     jump(b) { const x = document.getElementById(b.dataset.j), f = x.querySelector('[data-do=fold]'); if (f) setFold(f, true); x.scrollIntoView() },
     fold: b => setFold(b, b.getAttribute('aria-expanded') !== 'true'),
     done(b) { const id = b.dataset.id, on = !st.done[id]; if (on) st.done[id] = true; else delete st.done[id]; mark('done:' + id); b.classList.toggle('on', on); b.textContent = on ? '다 봤어요 ✓' : '다 봤어요'; b.setAttribute('aria-pressed', on) },
