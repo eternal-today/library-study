@@ -5,7 +5,7 @@
 .s-케이{--ac:var(--ks);--acbg:var(--ksbg)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:160px}
+html{scroll-padding-top:192px}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
 body.big{--fs:23px}
 a{color:inherit;text-decoration:none}
@@ -23,7 +23,8 @@ h2{margin:0 0 12px;font-size:20px}
 .tag{flex:none;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;line-height:1.6}
 .t-여기{background:var(--yg)}.t-케이{background:var(--ks)}
 .tag{color:var(--card)}
-.big-btn{display:flex;align-items:center;justify-content:center;height:60px;border-radius:14px;background:var(--ac);color:var(--card);font-size:20px;font-weight:700;margin-top:14px}
+.big-btn{display:flex;align-items:center;justify-content:center;height:60px;border-radius:14px;background:var(--ac);color:var(--card);font-size:20px;font-weight:700;margin-top:14px;width:100%;border:0}
+.big-btn.dark{background:var(--btn);color:var(--btnt)}.big-btn.plain{background:var(--chip);color:var(--ink);font-size:18px;margin-top:10px}
 .row{display:flex;align-items:center;gap:12px}
 .back{display:inline-flex;align-items:center;gap:4px;height:48px;padding:0 8px;font-size:18px;font-weight:500;color:var(--ac)}
 .note{background:var(--acbg);border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.6}

@@ -7,3 +7,12 @@
 .subj{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:16px 18px;min-height:64px}
 .subj span.n{flex:1;font-size:19px;font-weight:500}
 .subj small{font-size:16px;color:var(--sub)}
+.wkr{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;line-height:1.4}
+h2+.wk1 .wkr{border-top:0}
+.wkr .x{flex:1;font-size:18px;font-weight:700}
+.wkr small,.wkl small{display:block;font-size:16px;font-weight:400;color:var(--sub)}
+.wk1 .dd,.wkl b{color:var(--ac)}
+.wkl{padding-bottom:10px}
+.wkl a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;margin-top:8px;border-radius:12px;background:var(--bg);font-size:17px;line-height:1.4}
+.wkl a span{flex:1}
+.wkl b{flex:none}

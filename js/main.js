@@ -6,8 +6,11 @@ import home from './screens/home.js';
 import subject from './screens/subject.js';
 import lesson from './screens/lesson.js';
 import calendar from './screens/calendar.js';
+import note from './screens/note.js';
+import range from './screens/range.js';
 
-const SCREENS = { home, s: subject, l: lesson, cal: calendar };   // 주소: #home, #s-<과목>, #l-<강>, #cal
+// 주소: #home, #s-<과목>, #l-<강>, #cal, #n-<과목>(오답노트), #r-<과목>-<시험>(시험 범위 풀기)
+const SCREENS = { home, s: subject, l: lesson, cal: calendar, n: note, r: range };
 const $ = id => document.getElementById(id);
 let cur = home, turn = 0;
 
@@ -19,8 +22,8 @@ function draw(html, school) { $('app').className = 'wrap s-' + (school || '여�
 async function route(keepScroll) {
   if (!D) return;
   const me = ++turn; let [scr, arg] = pick(), html;
-  const top = () => { if (keepScroll !== true) window.scrollTo(0, 0) };
-  if (scr.waiting) { draw(scr.waiting(arg), scr.school?.(arg)); top() }
+  const top = () => { if (keepScroll !== true) window.scrollTo({ top: 0, behavior: 'instant' }) };
+  if (scr.waiting && keepScroll !== true) { draw(scr.waiting(arg), scr.school?.(arg)); top() }
   try { html = await scr.render(arg) } catch (e) { html = scr.failed ? scr.failed(arg) : null; if (me === turn && html) { cur = scr; draw(html, scr.school?.(arg)) } return }
   if (me !== turn) return;                       // 그사이 다른 화면으로 옮겼으면 그리지 않음
   if (html == null) { scr = home; arg = ''; html = home.render() }
@@ -34,7 +37,7 @@ $('app').addEventListener('click', e => {
 
 function start() {
   $('gate').hidden = true; $('app').hidden = false; route();
-  startSync(D.sync, () => { if (cur !== lesson) route(true) });
+  startSync(D.sync, () => { if (!cur.still) route(true) });   // still: 보는 도중에 다시 그리지 않는 화면
 }
 $('gf').addEventListener('submit', async e => {
   e.preventDefault();

@@ -1,9 +1,9 @@
-// 암호화된 내용 열기. data/key.json(잠금 설정), data/core.bin(과목·일정), data/lessons/<강id>.bin(강마다 하나)
+// 암호화된 내용 열기. data/key.json(잠금 설정), data/core.bin(과목·일정), data/lessons/<강id>.bin(강마다 하나), data/quiz/<과목>.bin(그 과목 문제 전부)
 const C = crypto.subtle, BOX = 'study-lessons';
 const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const b64 = u => btoa(String.fromCharCode(...u));
 let key = null;
-export let D = null;               // {schools, subjects, events, sync, v:{강id: 판}}
+export let D = null;               // {schools, subjects, events, sync, v:{강id: 판}, quiz:{과목: {v: 판, n: {강id: 문제 수}}}}
 const opened = new Map();
 
 async function get(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error('load ' + r.status); return r }
@@ -40,13 +40,19 @@ export async function unlock(raw) {
   const res = await fresh('data/core.bin');
   try { D = await decrypt(res) } catch (e) { throw new WrongKey() }
 }
-export async function loadLesson(id) {
-  if (!opened.has(id)) opened.set(id, await decrypt(await kept(`data/lessons/${id}.bin?v=${D.v[id]}`)));
-  return opened.get(id);
+async function load(path, v) {
+  if (!opened.has(path)) opened.set(path, await decrypt(await kept(`data/${path}.bin?v=${v}`)));
+  return opened.get(path);
 }
+export const loadLesson = id => load('lessons/' + id, D.v[id]);
+/** 한 과목의 문제 전부: {강id: [[질문, 정답, 근거], ...]} */
+export const loadQuiz = sid => load('quiz/' + sid, D.quiz[sid].v);
 
 export const subjectOf = id => D.subjects.find(s => s.id === id);
 export const lessonOf = id => { for (const s of D.subjects) { const l = s.lessons.find(x => x.id === id); if (l) return [s, l] } return [] };
 export const has = id => !!D.v[id];
 export const firstLesson = () => { for (const s of D.subjects) for (const l of s.lessons) if (has(l.id)) return l.id };
 export const unitOf = s => D.schools[s.school].unit;
+/** 그 과목의 시험들: [{id, t, from, to, a}] */
+export const examsOf = s => D.schools[s.school].exams;
+export const lessonsIn = (s, x) => s.lessons.filter(l => l.w >= x.from && l.w <= x.to);
